@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
+import postcss from "postcss"
 
 import { describe, expect, it } from "vitest"
 
@@ -8,6 +9,16 @@ const homePageSource = fs.readFileSync(
   "utf8",
 )
 const globalStyles = fs.readFileSync(path.join(process.cwd(), "app", "globals.css"), "utf8")
+const css = postcss.parse(globalStyles)
+const declarations = (selector: string, property: string) => {
+  const values: string[] = []
+  css.walkRules(selector, (rule) => {
+    rule.walkDecls(property, (declaration) => {
+      values.push(declaration.value)
+    })
+  })
+  return values
+}
 const themeToggleSource = fs.readFileSync(
   path.join(process.cwd(), "components", "editorial-theme-toggle.tsx"),
   "utf8",
@@ -60,7 +71,19 @@ describe("personal homepage implementation contract", () => {
   it("does not hide selected navigation items on small screens", () => {
     expect(globalStyles).not.toMatch(/\.dtz-nav-list li:nth-child\(\d+\)/)
     expect(globalStyles).not.toContain(".dtz-editorial-nav-links {\n    display: none;")
-    expect(globalStyles).toContain(".dtz-editorial-nav-links::-webkit-scrollbar")
+    expect(homePageSource).toContain("homeNavigation.map")
+    expect(declarations(".dtz-editorial-nav-links", "flex-wrap")).toContain("wrap")
+    expect(declarations(".dtz-editorial-nav-links", "overflow-x")).not.toContain("auto")
+    expect(declarations(".dtz-editorial-nav-links", "overflow-x")).not.toContain("hidden")
+  })
+
+  it("allows editorial proof records and contact text to reflow", () => {
+    expect(declarations(".dtz-editorial-record-link", "grid-template-columns")).toContain("minmax(0, 1fr)")
+    expect(declarations(".dtz-editorial-evidence-strip", "flex-wrap")).toContain("wrap")
+    expect(declarations(".dtz-editorial-record-action", "white-space")).not.toContain("nowrap")
+    expect(declarations(".dtz-editorial-intro-card", "position")).not.toContain("absolute")
+    expect(declarations(".dtz-editorial-contact-actions a.is-primary strong", "overflow-wrap")).toContain("anywhere")
+    expect(declarations(".dtz-editorial-contact-actions a.is-primary strong", "overflow")).not.toContain("hidden")
   })
 
   it("keeps each theme control named when its visible text is hidden on phones", () => {

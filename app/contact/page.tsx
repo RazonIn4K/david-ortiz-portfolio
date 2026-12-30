@@ -61,16 +61,16 @@ function ContactTile({ link }: { link: ContactLink }) {
       href={link.href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 border-t py-5"
+      className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-[min(1rem,16px)] border-t py-5"
       style={{ borderColor: "var(--dtz-border)" }}
     >
       <span
-        className="mt-0.5 flex h-10 w-10 items-center justify-center rounded-full"
+        className="mt-0.5 flex h-[40px] w-[40px] items-center justify-center rounded-full"
         style={{ background: "var(--dtz-accent-soft)", color: "var(--dtz-accent)" }}
       >
         {iconFor(link)}
       </span>
-      <span>
+      <span className="min-w-0">
         <strong className="block text-sm" style={{ color: "var(--dtz-fg)" }}>
           {link.label}
         </strong>
@@ -79,7 +79,7 @@ function ContactTile({ link }: { link: ContactLink }) {
         </span>
       </span>
       <ArrowRight
-        className="mt-2 h-4 w-4 transition-transform group-hover:translate-x-1"
+        className="mt-2 h-[16px] w-[16px] transition-transform group-hover:translate-x-1"
         style={{ color: "var(--dtz-accent)" }}
         aria-hidden="true"
       />
@@ -90,7 +90,7 @@ function ContactTile({ link }: { link: ContactLink }) {
 export default function ContactPage() {
   return (
     <ThemeShell>
-      <div className="min-h-screen px-6 py-10 md:py-16">
+      <div className="min-h-screen px-[min(1.5rem,24px)] py-10 [overflow-wrap:anywhere] md:py-16">
         <div className="mx-auto max-w-5xl">
           <nav>
             <Link
@@ -103,7 +103,7 @@ export default function ContactPage() {
             </Link>
           </nav>
 
-          <header className="grid gap-8 border-b py-16 md:grid-cols-[1.35fr_0.65fr] md:items-end md:py-24" style={{ borderColor: "var(--dtz-border)" }}>
+          <header className="grid grid-cols-[minmax(0,1fr)] gap-8 border-b py-16 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] md:items-end md:py-24" style={{ borderColor: "var(--dtz-border)" }}>
             <div>
               <p className="dtz-section-label">Contact</p>
               <h1 className="mt-5 max-w-[10ch] font-serif text-5xl font-medium leading-[0.98] tracking-[-0.045em] md:text-7xl">
@@ -116,7 +116,7 @@ export default function ContactPage() {
             </p>
           </header>
 
-          <section className="grid gap-10 py-12 md:grid-cols-[0.65fr_1.35fr] md:py-16" aria-labelledby="reach-title">
+          <section className="grid grid-cols-[minmax(0,1fr)] gap-10 py-12 md:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] md:py-16" aria-labelledby="reach-title">
             <div>
               <p className="dtz-section-label">Start here</p>
               <h2 id="reach-title" className="mt-3 text-2xl font-semibold">
@@ -130,7 +130,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section className="grid gap-10 border-t py-12 md:grid-cols-[0.65fr_1.35fr] md:py-16" style={{ borderColor: "var(--dtz-border)" }} aria-labelledby="follow-title">
+          <section className="grid grid-cols-[minmax(0,1fr)] gap-10 border-t py-12 md:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] md:py-16" style={{ borderColor: "var(--dtz-border)" }} aria-labelledby="follow-title">
             <div>
               <p className="dtz-section-label">Elsewhere</p>
               <h2 id="follow-title" className="mt-3 text-2xl font-semibold">
