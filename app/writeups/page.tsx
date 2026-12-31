@@ -54,7 +54,7 @@ export default function WriteupsPage() {
 
   return (
     <ThemeShell>
-      <div className="min-h-screen px-6 py-12">
+      <div className="dtz-record-page min-h-screen px-[min(1.5rem,24px)] py-12">
         <div className="mx-auto max-w-5xl">
           <nav className="flex flex-wrap items-center justify-between gap-4">
             <Link
@@ -126,7 +126,7 @@ export default function WriteupsPage() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed" style={mutedText}>
                   {writeup.summary}
                 </p>
-                <div className="mt-5 flex items-end justify-between gap-4">
+                <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
                   <span className="grid gap-1 text-xs" style={{ color: "var(--dtz-subtle)" }}>
                     <time dateTime={writeup.date}>{formatWriteupDate(writeup.date)}</time>
                     <span>{writeup.competition}</span>

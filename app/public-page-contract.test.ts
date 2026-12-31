@@ -84,3 +84,21 @@ describe("public page discovery metadata contract", () => {
     expect(writeupSource.match(/description: writeup\.summary/g)).toHaveLength(4)
   })
 })
+
+describe("evidence record reflow contract", () => {
+  it("scopes wrapping and flexible grid and flex children to the evidence pages", () => {
+    const styles = readSource("app", "globals.css")
+    for (const source of [portfolioSource, writeupsSource]) {
+      expect(source).toContain("dtz-record-page")
+    }
+    expect(styles).toMatch(/\.dtz-record-page\s*\{[^}]*overflow-wrap:\s*anywhere/)
+    expect(styles).toMatch(/\.dtz-record-page :where\(\.grid, \.flex, \.inline-flex\) > \*\s*\{[^}]*min-width:\s*0/)
+    expect(writeupsSource).toContain("flex-wrap items-end justify-between")
+  })
+
+  it("uses a non-sticky home header with reduced anchor offsets in a short viewport", () => {
+    const styles = readSource("app", "globals.css")
+    expect(styles).toMatch(/@media \(max-height: 480px\)\s*\{[\s\S]*?\.dtz-editorial-header\s*\{[^}]*position:\s*static/)
+    expect(styles).toMatch(/:root:has\(\.dtz-editorial-site\)\s*\{[^}]*scroll-padding-top:\s*12px/)
+  })
+})

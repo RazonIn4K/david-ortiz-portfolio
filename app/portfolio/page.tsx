@@ -129,7 +129,7 @@ const primaryCtaStyle = {
 export default function PortfolioPage() {
   return (
     <ThemeShell>
-      <div className="min-h-screen px-6 py-12">
+      <div className="dtz-record-page min-h-screen px-[min(1.5rem,24px)] py-12">
         <div className="mx-auto max-w-6xl">
           <nav className="flex flex-wrap items-center justify-between gap-4">
             <Link

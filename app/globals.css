@@ -4231,3 +4231,30 @@ html[data-dtz-theme="dark"] .dtz-site {
     transform: none;
   }
 }
+
+/* Evidence pages retain their content when users enlarge text. */
+.dtz-record-page {
+  overflow-wrap: anywhere;
+}
+
+.dtz-record-page :where(.grid, .flex, .inline-flex) > * {
+  min-width: 0;
+}
+
+@media (max-height: 480px) {
+  :root:has(.dtz-editorial-site) {
+    scroll-padding-top: 12px;
+  }
+
+  .dtz-editorial-header {
+    position: static;
+  }
+
+  .dtz-editorial-site section[id] {
+    scroll-margin-top: 12px;
+  }
+
+  .dtz-editorial-section {
+    padding-block: min(3rem, 32px);
+  }
+}
